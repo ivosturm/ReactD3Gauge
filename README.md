@@ -1,45 +1,21 @@
 ## ReactGauge
-A fully customizable Gauge Chart / Speedometer based on D3 and React.
+A fully customizable Gauge Chart / Speedometer based on D3 and React
 
 ## Features
-This Gauge chart is based on React utilizing the Mendix Pluggable widgets API and the D3 charting library for creating a fully customizable Gauge chart. 
-
-This widget is a rewrite of the original version based on Dojo: https://marketplace.mendix.com/link/component/8677
+- Configurable minimum and maximum values, taken from attributes or fixed values
+- Colored range sections that must start at 0 and end at 100
+- Optional rounding, value label and needle animation (easing)
+- Optional on-click action
+- Keyboard and screen reader support: a `meter` role with value attributes, or a focusable `button` role when an on-click action is set
 
 ## Usage
-* Step 1: Create a non-persistent GaugeWrapper entity in which at least three Decimal type attributes should be present: Value, MinValue and MaxValue. 
-* Step 2: Add a dataview to your page, populated by a datasource microflow that creates this GaugeWrapper entity. 
-* Step 3: Configure the widget. 
-	- Below only the settings that could need a bit more elaboration are added. 
-	- For the rest the description in the widget settings should be descriptive enough.
+1. Add the `valcon.ReactGauge` widget to a page.
+2. Connect the value attribute (decimal or integer).
+3. Optionally connect min and max attributes, or enter fixed values.
+4. Define the range sections. The first section must start at 0, each next section must start where the previous one ended, and the last section must end at 100.
+5. Optionally configure an on-click action.
 
-WIDGET SETTINGS
+If the range sections or the min/max values are invalid, the widget shows an error message instead of the gauge. If the value is empty, the widget renders nothing.
 
-General - Appearance
-- Size: set the size of the Gauge chart. Can either be in different dimension (pixel, percentage, etc), see 'Dimension Unit';
-- Dimension: determine the dimension of the size here, so typical selection would be either px (pixel) or pc (percentage);
-- Fluid Width: if set to 'Yes', will take adjust itself to the full parent container width;
-
-General - data source
-- Value: select the Decimal attribute to display;
-- Minimum Value: select the Decimal attribute value at which the gauge chart should start;
-- Maximum Value: select the Decimal attribute value at which the gauge chart should end;
-
-General - Label
-- Label Formatting: with this setting it is possible to add text to the value displayed below the needle. The actual value is referred to as ${value}, which is also the default value. Text can be added before and after the value, i.e. 'Current Value: ${value} %'
-
-Arc - Custom Ranges
-- Color Gauge Sections: Set colors per sections of the gauge. Irrelevant of what minimum and maximum value are set, stick to a percentage from 0 to 100 here. Range Start: The starting percentage of this section of the gauge Range End: The ending percentage of this section of the gauge Color: The color for the section. Example colors: Red: #F02828, Orange: #FE6A00, Yellow: #E8DD11, Lightgreen: #82E042, Green: #089F50
-
-Arc - Gradient
-- Gradient Color: if a fluid color range is needed, set this option to 'Yes'. If set to 'Yes' the widget will also pick up the values selected at 'Gradient No of Segments' and 'Gradient Max Segment Labels'
-
-
-## Demo project
-https://d3gaugechart.mxapps.io/index.html?profile=Responsive
-
-## Issues, suggestions and feature requests
-https://github.com/ivosturm/ReactD3Gauge/issues
-
-## Development and contribution
-This widget uses the react-d3-speedometer library, see https://www.npmjs.com/package/react-d3-speedometer for more details.
+## Upgrading from 1.x
+Version 2.0.0 targets Mendix 10 and React 18. The widget ID and package path changed to `valcon.reactgauge.ReactGauge`, so existing pages must add the widget again after importing this version. Property names are unchanged.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<widget id="first consulting.reactgauge.ReactGauge" pluginWidget="true" needsEntityContext="true" offlineCapable="true"
+<widget id="valcon.reactgauge.ReactGauge" pluginWidget="true" needsEntityContext="true" offlineCapable="true"
         supportedPlatform="Web"
         xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
@@ -148,8 +148,8 @@
             </propertyGroup>
             <propertyGroup caption="Animation">
                 <property key="needleTransition" type="enumeration" required="true" defaultValue="easeLinear">
-                    <caption>Easing Duration</caption>
-                    <description>The duration of the animation in ms. So, 1000 is 1 second.</description>
+                    <caption>Easing function</caption>
+                    <description>The easing function used for the needle animation.</description>
                     <enumerationValues>
                         <enumerationValue key="easeLinear">linear</enumerationValue>
                         <enumerationValue key="easeQuadInOut">quad</enumerationValue>

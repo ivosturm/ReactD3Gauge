@@ -1,10 +1,11 @@
 /**
  * This file was generated from ReactGauge.xml
  * WARNING: All changes made to this file will be overwritten
- * @author Mendix UI Content Team
+ * @author Mendix Widgets Framework Team
  */
-import { CSSProperties } from "react";
 import { ActionValue, EditableValue } from "mendix";
+import { Big } from "big.js";
+import { CSSProperties } from "react";
 
 export interface RangeArrayType {
     rangeStart: number;
@@ -12,7 +13,16 @@ export interface RangeArrayType {
     colorSection: string;
 }
 
-export type NeedleTransitionEnum = "easeLinear" | "easeQuadInOut" | "easeCubicInOut" | "easeSinInOut" | "easeExpInOut" | "easeCircleInOut" | "easeElasticInOut" | "easeBackInOut" | "easeBounceInOut";
+export type NeedleTransitionEnum =
+    | "easeLinear"
+    | "easeQuadInOut"
+    | "easeCubicInOut"
+    | "easeSinInOut"
+    | "easeExpInOut"
+    | "easeCircleInOut"
+    | "easeElasticInOut"
+    | "easeBackInOut"
+    | "easeBounceInOut";
 
 export interface RangeArrayPreviewType {
     rangeStart: number | null;
@@ -28,9 +38,9 @@ export interface ReactGaugeContainerProps {
     width: number;
     dimensionUnit: string;
     fluidWidth: boolean;
-    valueAttr: EditableValue<BigJs.Big>;
-    minValueAttr: EditableValue<BigJs.Big>;
-    maxValueAttr: EditableValue<BigJs.Big>;
+    valueAttr: EditableValue<Big>;
+    minValueAttr: EditableValue<Big>;
+    maxValueAttr: EditableValue<Big>;
     displayValue: boolean;
     rounding: boolean;
     textColor: string;
@@ -49,8 +59,16 @@ export interface ReactGaugeContainerProps {
 }
 
 export interface ReactGaugePreviewProps {
+    /**
+     * @deprecated Deprecated since version 9.18.0. Please use class property instead.
+     */
+    className: string;
     class: string;
     style: string;
+    styleObject?: CSSProperties;
+    readOnly: boolean;
+    renderMode: "design" | "xray" | "structure";
+    translate: (text: string) => string;
     width: number | null;
     dimensionUnit: string;
     fluidWidth: boolean;
